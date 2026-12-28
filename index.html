@@ -4,132 +4,288 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Card Vault</title>
-<meta name="app-version" content="2" />
 <style>
-  :root {
-    --bg: #12110e; --surface: #1c1a16; --surface-2: #26231d; --fg: #f4efe6;
-    --muted: #a89f90; --gold: #d4b36a; --ink: #1a1408; --line: #3a342b; --danger: #e07a68;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.45 system-ui, sans-serif; }
-  main { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; }
-  h1 { font-family: Georgia, serif; font-weight: 600; font-size: 36px; margin: 0; }
-  .kicker { letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-size: 12px; margin: 0; }
-  .muted { color: var(--muted); font-size: 14px; }
-  header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-  input, select, textarea { background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; width: 100%; }
-  button, .file { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); padding: 0 14px; font: inherit; cursor: pointer; }
-  button.primary, .file.primary { background: var(--gold); color: var(--ink); border-color: transparent; font-weight: 600; }
-  button.icon { width: 44px; padding: 0; }
-  .grow { flex: 1; min-width: 180px; }
-  .card, .item { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
-  .card { margin-top: 16px; padding: 16px; }
-  ul { list-style: none; margin: 16px 0 0; padding: 0; }
-  .item { display: flex; gap: 12px; align-items: center; padding: 12px 14px; margin-top: 8px; flex-wrap: wrap; }
-  .item .meta { flex: 1; min-width: 0; }
-  .item p { margin: 0; }
-  .qty { font-family: Georgia, serif; font-size: 28px; width: 48px; text-align: center; }
-  .grid { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
-  .span2 { grid-column: 1 / -1; }
-  label { font-size: 13px; color: var(--muted); display: block; }
-  .danger { color: var(--danger); background: none; border: 0; }
-  .status { color: var(--gold); font-size: 14px; }
-  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .span2 { grid-column: auto; } }
+:root{--bg:#12110e;--surface:#1c1a16;--surface-2:#26231d;--fg:#f4efe6;--muted:#a89f90;--gold:#d4b36a;--ink:#1a1408;--line:#3a342b;--danger:#e07a68}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}h1{font-family:Georgia,serif;font-weight:600;font-size:32px;margin:0}
+.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-size:12px;margin:0}.muted{color:var(--muted);font-size:14px}
+header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+input,select,textarea{background:var(--surface-2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;width:100%}
+button,.file{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:0 14px;font:inherit;cursor:pointer}
+button.primary,.file.primary{background:var(--gold);color:var(--ink);border-color:transparent;font-weight:600}
+button.icon{width:44px;padding:0}.grow{flex:1;min-width:160px}
+.card,.item{background:var(--surface);border:1px solid var(--line);border-radius:16px}.card{margin-top:16px;padding:16px}
+ul{list-style:none;margin:16px 0 0;padding:0}.item{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-top:8px;flex-wrap:wrap}
+.item .meta{flex:1;min-width:0}.item p{margin:0}.qty{font-family:Georgia,serif;font-size:28px;width:48px;text-align:center}
+.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}.span2{grid-column:1/-1}label{font-size:13px;color:var(--muted);display:block}
+.danger{color:var(--danger);background:none;border:0}.status{color:var(--gold);font-size:14px;min-height:1.2em}
+.auth-box{max-width:400px;margin:40px auto;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.hidden{display:none!important}@media(max-width:640px){.grid{grid-template-columns:1fr}.span2{grid-column:auto}}
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <div>
-      <p class="kicker">Card Vault</p>
-      <h1>Stock</h1>
-      <p class="muted" id="summary">0 titles</p>
-    </div>
-    <div>
-      <label class="muted">Who is using this computer</label>
-      <input id="user" placeholder="Your name" style="margin-top:6px;min-width:180px" />
-      <div class="row" style="margin-top:8px">
-        <button type="button" id="update" class="primary">Update app</button>
-      </div>
-    </div>
-  </header>
-  <div class="row">
-    <input id="q" class="grow" placeholder="Search name, set, or number" />
-    <label class="file primary">Scan card<input id="photo" type="file" accept="image/*" capture="environment" hidden /></label>
-    <button type="button" id="add">Add</button>
-    <button type="button" id="export">Save backup</button>
+  <div id="setup" class="auth-box hidden">
+    <p class="kicker">Setup</p>
+    <h1>Connect Firebase</h1>
+    <p class="muted">One-time business setup. Paste your Firebase web config below, then reload.</p>
+    <label class="muted">Firebase config (JSON)</label>
+    <textarea id="cfg" rows="10" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+    <div class="row"><button type="button" class="primary" id="saveCfg">Save & reload</button></div>
+    <p class="muted" style="margin-top:12px">In Firebase Console: create a project → Authentication → Email/Password ON → Firestore → Create database (start in test mode for now) → Project settings → Your apps → Web → copy config.</p>
   </div>
-  <p class="status" id="status"></p>
-  <section id="match" class="card" hidden></section>
-  <form id="form" class="card grid" hidden></form>
-  <ul id="list"></ul>
+
+  <div id="auth" class="auth-box hidden">
+    <p class="kicker">Card Vault</p>
+    <h1 id="authTitle">Sign in</h1>
+    <p class="muted">Business accounts use email and password.</p>
+    <label>Email<input id="email" type="email" autocomplete="email" /></label>
+    <label style="margin-top:8px">Password<input id="password" type="password" autocomplete="current-password" /></label>
+    <div class="row">
+      <button type="button" class="primary" id="btnSignIn">Sign in</button>
+      <button type="button" id="btnSignUp">Create account</button>
+    </div>
+    <p class="status" id="authStatus"></p>
+  </div>
+
+  <div id="app" class="hidden">
+    <header>
+      <div>
+        <p class="kicker">Card Vault</p>
+        <h1>Stock</h1>
+        <p class="muted" id="summary">0 titles</p>
+        <p class="muted" id="who"></p>
+      </div>
+      <div class="row">
+        <button type="button" id="update">Update app</button>
+        <button type="button" id="signOut">Sign out</button>
+      </div>
+    </header>
+    <div class="row">
+      <input id="q" class="grow" placeholder="Search name, set, or number" />
+      <label class="file primary">Scan card<input id="photo" type="file" accept="image/*" capture="environment" hidden /></label>
+      <button type="button" id="add">Add</button>
+      <button type="button" id="export">Save backup</button>
+    </div>
+    <p class="status" id="status"></p>
+    <section id="match" class="card hidden"></section>
+    <form id="form" class="card grid hidden"></form>
+    <ul id="list"></ul>
+  </div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-<script>
-const KEY = "card-vault-v1";
-// Prefer GitHub Pages after you turn it on; falls back to this same page reload
-const APP_URL = "https://jkwatkins.github.io/card-vault/";
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, signOut
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {
+  getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, query, where
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const APP_URL = "https://htmlpreview.github.io/?https://raw.githubusercontent.com/jkwatkins/card-vault/main/index.html";
+const CFG_KEY = "card-vault-firebase-config";
 const CONDITIONS = ["Mint","Near Mint","Lightly Played","Moderately Played","Heavily Played","Damaged"];
-let cards = [];
-let user = localStorage.getItem(KEY + ":user") || "";
-let editing = null;
-function load() { try { cards = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { cards = []; } if (!Array.isArray(cards)) cards = []; }
-function save() { localStorage.setItem(KEY, JSON.stringify(cards)); }
-function uid() { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
-function mine() { return cards.filter(c => (c.owner || "") === user.trim()); }
-document.getElementById("user").value = user;
-document.getElementById("user").addEventListener("change", (e) => { user = e.target.value.trim(); localStorage.setItem(KEY + ":user", user); render(); });
-document.getElementById("update").onclick = () => { document.getElementById("status").textContent = "Loading latest version…"; window.location.href = APP_URL + "?t=" + Date.now(); };
-function score(card, tokens) { const hay = (card.name + " " + card.set + " " + card.number).toLowerCase(); let hits = 0; for (const t of tokens) if (hay.includes(t)) hits += t.length; return hits; }
-function esc(s) { return String(s || "").replace(/[&<>"]/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[ch])); }
-function bump(id, delta) { const c = cards.find(x => x.id === id); if (!c) return; c.quantity = Math.max(0, Number(c.quantity) + delta); save(); render(); }
+
+const el = (id) => document.getElementById(id);
+let auth, db, unsub = null, cards = [], user = null, editing = null;
+
+function show(id) {
+  ["setup","auth","app"].forEach(x => el(x).classList.toggle("hidden", x !== id));
+}
+
+function getConfig() {
+  try { return JSON.parse(localStorage.getItem(CFG_KEY) || ""); } catch { return null; }
+}
+
+el("saveCfg").onclick = () => {
+  try {
+    const cfg = JSON.parse(el("cfg").value);
+    if (!cfg.apiKey || !cfg.projectId) throw new Error("Missing fields");
+    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+    location.reload();
+  } catch (e) {
+    alert("Invalid config. Paste the full Firebase web config object.");
+  }
+};
+
+el("update").onclick = () => { location.href = APP_URL + (APP_URL.includes("?") ? "&" : "?") + "t=" + Date.now(); };
+
+el("btnSignIn").onclick = async () => {
+  el("authStatus").textContent = "Signing in…";
+  try {
+    await signInWithEmailAndPassword(auth, el("email").value.trim(), el("password").value);
+  } catch (e) {
+    el("authStatus").textContent = e.message || "Sign in failed";
+  }
+};
+
+el("btnSignUp").onclick = async () => {
+  el("authStatus").textContent = "Creating account…";
+  try {
+    await createUserWithEmailAndPassword(auth, el("email").value.trim(), el("password").value);
+  } catch (e) {
+    el("authStatus").textContent = e.message || "Could not create account";
+  }
+};
+
+el("signOut").onclick = () => signOut(auth);
+
+function score(card, tokens) {
+  const hay = `${card.name} ${card.set} ${card.number}`.toLowerCase();
+  let hits = 0;
+  for (const t of tokens) if (hay.includes(t)) hits += t.length;
+  return hits;
+}
+function esc(s) {
+  return String(s || "").replace(/[&<>"]/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[ch]));
+}
+function uid() { return crypto.randomUUID(); }
+
+async function bump(id, delta) {
+  const c = cards.find(x => x.id === id);
+  if (!c || !user) return;
+  const quantity = Math.max(0, Number(c.quantity) + delta);
+  await setDoc(doc(db, "cards", id), { ...c, quantity, updatedAt: Date.now() }, { merge: true });
+}
+
+async function removeCard(id) {
+  if (!user) return;
+  await deleteDoc(doc(db, "cards", id));
+}
+
+function openForm(card) {
+  editing = card || { id: uid(), ownerId: user.uid, name: "", set: "", number: "", condition: "Near Mint", quantity: 1, price: "", notes: "" };
+  const form = el("form");
+  form.classList.remove("hidden");
+  form.innerHTML =
+    `<label class="span2">Name<input name="name" required value="${esc(editing.name)}"></label>
+     <label>Set<input name="set" value="${esc(editing.set)}"></label>
+     <label>Number<input name="number" value="${esc(editing.number)}"></label>
+     <label>Condition<select name="condition">${CONDITIONS.map(c => `<option${c===editing.condition?" selected":""}>${c}</option>`).join("")}</select></label>
+     <label>Quantity<input name="quantity" type="number" min="0" value="${esc(editing.quantity)}"></label>
+     <label>Price each<input name="price" inputmode="decimal" value="${esc(editing.price)}"></label>
+     <label class="span2">Notes<textarea name="notes" rows="2">${esc(editing.notes)}</textarea></label>
+     <div class="span2 row"><button class="primary" type="submit">Save</button><button type="button" id="cancel">Cancel</button></div>`;
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const row = {
+      id: editing.id,
+      ownerId: user.uid,
+      name: String(fd.get("name")).trim(),
+      set: String(fd.get("set") || "").trim(),
+      number: String(fd.get("number") || "").trim(),
+      condition: String(fd.get("condition")),
+      quantity: Math.max(0, Number(fd.get("quantity") || 0)),
+      price: String(fd.get("price") || ""),
+      notes: String(fd.get("notes") || "").trim(),
+      updatedAt: Date.now()
+    };
+    if (!row.name) return;
+    el("status").textContent = "Saving…";
+    await setDoc(doc(db, "cards", row.id), row, { merge: true });
+    el("status").textContent = "";
+    form.classList.add("hidden");
+  };
+  el("cancel").onclick = () => form.classList.add("hidden");
+}
+
 function render() {
-  const q = document.getElementById("q").value.trim().toLowerCase();
-  const rows = mine().filter(c => !q || (c.name + " " + c.set + " " + c.number).toLowerCase().includes(q));
-  const qty = mine().reduce((n, c) => n + Number(c.quantity || 0), 0);
-  document.getElementById("summary").textContent = mine().length + " titles · " + qty + " cards · saved on this device";
-  const list = document.getElementById("list");
-  if (!user.trim()) { list.innerHTML = '<li class="item"><p class="muted">Type your name at the top. Each name keeps its own stock on this device.</p></li>'; return; }
-  if (!rows.length) { list.innerHTML = '<li class="item"><p class="muted">Nothing in stock yet. Scan a card or add one.</p></li>'; return; }
+  const q = el("q").value.trim().toLowerCase();
+  const rows = cards.filter(c => !q || `${c.name} ${c.set} ${c.number}`.toLowerCase().includes(q));
+  const qty = cards.reduce((n, c) => n + Number(c.quantity || 0), 0);
+  el("summary").textContent = `${cards.length} titles · ${qty} cards in stock`;
+  el("who").textContent = user?.email || "";
+  const list = el("list");
+  if (!rows.length) {
+    list.innerHTML = `<li class="item"><p class="muted">Nothing in stock yet. Scan a card or add one.</p></li>`;
+    return;
+  }
   list.innerHTML = "";
   for (const c of rows.sort((a,b) => a.name.localeCompare(b.name))) {
-    const li = document.createElement("li"); li.className = "item";
-    const bits = [c.set, c.number && ("#" + c.number), c.condition, c.price ? ("$" + Number(c.price).toFixed(2)) : ""].filter(Boolean).join(" · ");
-    li.innerHTML = '<div class="meta"><p>' + esc(c.name) + '</p><p class="muted">' + esc(bits) + '</p></div><button class="icon" data-act="dec">−</button><span class="qty">' + c.quantity + '</span><button class="icon" data-act="inc">+</button><button data-act="edit">Edit</button><button class="danger" data-act="del">Delete</button>';
+    const li = document.createElement("li");
+    li.className = "item";
+    const bits = [c.set, c.number && `#${c.number}`, c.condition, c.price ? `$${Number(c.price).toFixed(2)}` : ""].filter(Boolean).join(" · ");
+    li.innerHTML = `<div class="meta"><p>${esc(c.name)}</p><p class="muted">${esc(bits)}</p></div>
+      <button class="icon" data-act="dec">−</button><span class="qty">${c.quantity}</span><button class="icon" data-act="inc">+</button>
+      <button data-act="edit">Edit</button><button class="danger" data-act="del">Delete</button>`;
     li.querySelector('[data-act="dec"]').onclick = () => bump(c.id, -1);
     li.querySelector('[data-act="inc"]').onclick = () => bump(c.id, 1);
     li.querySelector('[data-act="edit"]').onclick = () => openForm(c);
-    li.querySelector('[data-act="del"]').onclick = () => { cards = cards.filter(x => x.id !== c.id); save(); render(); };
+    li.querySelector('[data-act="del"]').onclick = () => removeCard(c.id);
     list.appendChild(li);
   }
 }
-function openForm(card) {
-  editing = card || { id: uid(), owner: user.trim(), name: "", set: "", number: "", condition: "Near Mint", quantity: 1, price: "", notes: "" };
-  const form = document.getElementById("form"); form.hidden = false;
-  form.innerHTML = '<label class="span2">Name<input name="name" required value="' + esc(editing.name) + '"></label><label>Set<input name="set" value="' + esc(editing.set) + '"></label><label>Number<input name="number" value="' + esc(editing.number) + '"></label><label>Condition<select name="condition">' + CONDITIONS.map(c => '<option' + (c === editing.condition ? ' selected' : '') + '>' + c + '</option>').join('') + '</select></label><label>Quantity<input name="quantity" type="number" min="0" value="' + esc(editing.quantity) + '"></label><label>Price each<input name="price" inputmode="decimal" value="' + esc(editing.price) + '"></label><label class="span2">Notes<textarea name="notes" rows="2">' + esc(editing.notes) + '</textarea></label><div class="span2 row"><button class="primary" type="submit">Save</button><button type="button" id="cancel">Cancel</button></div>';
-  form.onsubmit = (e) => { e.preventDefault(); if (!user.trim()) { alert('Put your name at the top first.'); return; } const fd = new FormData(form); const row = { id: editing.id, owner: user.trim(), name: String(fd.get('name')).trim(), set: String(fd.get('set') || '').trim(), number: String(fd.get('number') || '').trim(), condition: String(fd.get('condition')), quantity: Math.max(0, Number(fd.get('quantity') || 0)), price: String(fd.get('price') || ''), notes: String(fd.get('notes') || '').trim() }; if (!row.name) return; const i = cards.findIndex(c => c.id === row.id); if (i === -1) cards.push(row); else cards[i] = row; save(); form.hidden = true; render(); };
-  document.getElementById('cancel').onclick = () => { form.hidden = true; };
-}
-document.getElementById('add').onclick = () => openForm(null);
-document.getElementById('q').oninput = render;
-document.getElementById('photo').onchange = async (e) => {
-  const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return; if (!user.trim()) { alert('Put your name at the top first.'); return; }
-  const status = document.getElementById('status'); status.textContent = 'Reading the card…';
-  try {
-    const result = await Tesseract.recognize(file, 'eng');
-    const text = (result.data.text || '').replace(/\s+/g, ' ').trim();
-    const tokens = text.toLowerCase().split(/[^a-z0-9]+/).filter(t => t.length > 2);
-    const ranked = mine().map(c => ({ c, s: score(c, tokens) })).filter(x => x.s > 4).sort((a,b) => b.s - a.s).slice(0, 5);
-    const box = document.getElementById('match'); box.hidden = false;
-    let html = '<div class="row" style="justify-content:space-between"><strong>Photo match</strong><button type="button" id="clearMatch">Clear</button></div><p class="muted">' + esc(text.slice(0, 280)) + '</p>';
-    if (!ranked.length) { html += '<p>No stock match. A new card form is open.</p>'; openForm({ id: uid(), owner: user.trim(), name: text.slice(0, 80), set: '', number: '', condition: 'Near Mint', quantity: 1, price: '', notes: '' }); }
-    else { html += ranked.map(({ c }) => '<div class="item"><div class="meta"><p>' + esc(c.name) + '</p><p class="muted">' + c.quantity + ' in stock</p></div><button class="primary" data-id="' + c.id + '">+1</button></div>').join(''); }
-    box.innerHTML = html; const clear = document.getElementById('clearMatch'); if (clear) clear.onclick = () => { box.hidden = true; }; box.querySelectorAll('[data-id]').forEach(btn => { btn.onclick = () => bump(btn.dataset.id, 1); }); status.textContent = '';
-  } catch (err) { status.textContent = 'Could not read that photo. Add the card by hand.'; }
+
+el("add").onclick = () => openForm(null);
+el("q").oninput = render;
+el("export").onclick = () => {
+  const blob = new Blob([JSON.stringify({ email: user?.email, cards }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "card-vault-backup.json"; a.click();
 };
-document.getElementById('export').onclick = () => { const blob = new Blob([JSON.stringify({ user, cards }, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'card-vault-backup.json'; a.click(); };
-load(); render();
+
+el("photo").onchange = async (e) => {
+  const file = e.target.files?.[0]; e.target.value = ""; if (!file) return;
+  el("status").textContent = "Reading the card…";
+  try {
+    const { createWorker } = await import("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.esm.min.js");
+    const worker = await createWorker("eng");
+    const result = await worker.recognize(file);
+    await worker.terminate();
+    const text = (result.data.text || "").replace(/\s+/g, " ").trim();
+    const tokens = text.toLowerCase().split(/[^a-z0-9]+/).filter(t => t.length > 2);
+    const ranked = cards.map(c => ({ c, s: score(c, tokens) })).filter(x => x.s > 4).sort((a,b) => b.s - a.s).slice(0, 5);
+    const box = el("match"); box.classList.remove("hidden");
+    let html = `<div class="row" style="justify-content:space-between"><strong>Photo match</strong><button type="button" id="clearMatch">Clear</button></div><p class="muted">${esc(text.slice(0,280))}</p>`;
+    if (!ranked.length) {
+      html += "<p>No stock match. Opening a new card form.</p>";
+      openForm({ id: uid(), ownerId: user.uid, name: text.slice(0, 80), set: "", number: "", condition: "Near Mint", quantity: 1, price: "", notes: "" });
+    } else {
+      html += ranked.map(({ c }) => `<div class="item"><div class="meta"><p>${esc(c.name)}</p><p class="muted">${c.quantity} in stock</p></div><button class="primary" data-id="${c.id}">+1</button></div>`).join("");
+    }
+    box.innerHTML = html;
+    el("clearMatch").onclick = () => box.classList.add("hidden");
+    box.querySelectorAll("[data-id]").forEach(btn => btn.onclick = () => bump(btn.dataset.id, 1));
+    el("status").textContent = "";
+  } catch (err) {
+    el("status").textContent = "Could not read that photo. Add by hand.";
+  }
+};
+
+function listenCards(uid) {
+  if (unsub) unsub();
+  const qy = query(collection(db, "cards"), where("ownerId", "==", uid));
+  unsub = onSnapshot(qy, (snap) => {
+    cards = snap.docs.map(d => d.data());
+    render();
+  }, (err) => {
+    el("status").textContent = err.message;
+  });
+}
+
+const cfg = getConfig();
+if (!cfg) {
+  show("setup");
+} else {
+  const app = initializeApp(cfg);
+  auth = getAuth(app);
+  db = getFirestore(app);
+  onAuthStateChanged(auth, (u) => {
+    user = u;
+    if (!u) {
+      if (unsub) unsub();
+      cards = [];
+      show("auth");
+      el("authStatus").textContent = "";
+    } else {
+      show("app");
+      listenCards(u.uid);
+    }
+  });
+}
 </script>
 </body>
 </html>
