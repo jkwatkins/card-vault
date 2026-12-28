@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Card Vault</title>
+<meta name="app-version" content="3" />
 <style>
 :root{--bg:#12110e;--surface:#1c1a16;--surface-2:#26231d;--fg:#f4efe6;--muted:#a89f90;--gold:#d4b36a;--ink:#1a1408;--line:#3a342b;--danger:#e07a68}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
@@ -21,7 +22,10 @@ ul{list-style:none;margin:16px 0 0;padding:0}.item{display:flex;gap:12px;align-i
 .grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}.span2{grid-column:1/-1}label{font-size:13px;color:var(--muted);display:block}
 .danger{color:var(--danger);background:none;border:0}.status{color:var(--gold);font-size:14px;min-height:1.2em}
 .auth-box{max-width:400px;margin:40px auto;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-.hidden{display:none!important}@media(max-width:640px){.grid{grid-template-columns:1fr}.span2{grid-column:auto}}
+.hidden{display:none!important}
+#updateBanner{display:none;margin-top:12px;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:var(--surface-2)}
+#updateBanner.show{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.span2{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -29,16 +33,16 @@ ul{list-style:none;margin:16px 0 0;padding:0}.item{display:flex;gap:12px;align-i
   <div id="setup" class="auth-box hidden">
     <p class="kicker">Setup</p>
     <h1>Connect Firebase</h1>
-    <p class="muted">One-time business setup. Paste your Firebase web config below, then reload.</p>
+    <p class="muted">One-time business setup. Paste your Firebase web config, then reload.</p>
     <label class="muted">Firebase config (JSON)</label>
     <textarea id="cfg" rows="10" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
     <div class="row"><button type="button" class="primary" id="saveCfg">Save & reload</button></div>
-    <p class="muted" style="margin-top:12px">In Firebase Console: create a project → Authentication → Email/Password ON → Firestore → Create database (start in test mode for now) → Project settings → Your apps → Web → copy config.</p>
+    <p class="muted" style="margin-top:12px">Firebase Console: project → Authentication → Email/Password ON → Firestore create DB → Project settings → Web app → copy config.</p>
   </div>
 
   <div id="auth" class="auth-box hidden">
     <p class="kicker">Card Vault</p>
-    <h1 id="authTitle">Sign in</h1>
+    <h1>Sign in</h1>
     <p class="muted">Business accounts use email and password.</p>
     <label>Email<input id="email" type="email" autocomplete="email" /></label>
     <label style="margin-top:8px">Password<input id="password" type="password" autocomplete="current-password" /></label>
@@ -58,10 +62,18 @@ ul{list-style:none;margin:16px 0 0;padding:0}.item{display:flex;gap:12px;align-i
         <p class="muted" id="who"></p>
       </div>
       <div class="row">
-        <button type="button" id="update">Update app</button>
         <button type="button" id="signOut">Sign out</button>
       </div>
     </header>
+
+    <div id="updateBanner">
+      <div>
+        <strong>Update available</strong>
+        <p class="muted" id="updateMsg" style="margin:4px 0 0">A new version is ready. Nothing changes until you apply it.</p>
+      </div>
+      <button type="button" class="primary" id="applyUpdate">Apply update</button>
+    </div>
+
     <div class="row">
       <input id="q" class="grow" placeholder="Search name, set, or number" />
       <label class="file primary">Scan card<input id="photo" type="file" accept="image/*" capture="environment" hidden /></label>
@@ -85,12 +97,16 @@ import {
   getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, query, where
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
+// Bump this number AND version.json together when we publish an update from chat
+const LOCAL_VERSION = 3;
+const VERSION_URL = "https://raw.githubusercontent.com/jkwatkins/card-vault/main/version.json";
 const APP_URL = "https://htmlpreview.github.io/?https://raw.githubusercontent.com/jkwatkins/card-vault/main/index.html";
 const CFG_KEY = "card-vault-firebase-config";
+const APPLIED_KEY = "card-vault-applied-version";
 const CONDITIONS = ["Mint","Near Mint","Lightly Played","Moderately Played","Heavily Played","Damaged"];
 
 const el = (id) => document.getElementById(id);
-let auth, db, unsub = null, cards = [], user = null, editing = null;
+let auth, db, unsub = null, cards = [], user = null, editing = null, remoteVersion = null;
 
 function show(id) {
   ["setup","auth","app"].forEach(x => el(x).classList.toggle("hidden", x !== id));
@@ -99,6 +115,38 @@ function show(id) {
 function getConfig() {
   try { return JSON.parse(localStorage.getItem(CFG_KEY) || ""); } catch { return null; }
 }
+
+function appliedVersion() {
+  const n = Number(localStorage.getItem(APPLIED_KEY) || LOCAL_VERSION);
+  return Number.isFinite(n) ? n : LOCAL_VERSION;
+}
+
+async function checkForUpdate() {
+  try {
+    const res = await fetch(VERSION_URL + "?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    remoteVersion = Number(data.version) || 0;
+    const current = Math.max(LOCAL_VERSION, appliedVersion());
+    if (remoteVersion > current) {
+      el("updateMsg").textContent = data.message
+        ? `${data.message} (v${remoteVersion}). Nothing changes until you apply it.`
+        : `Version ${remoteVersion} is ready. Nothing changes until you apply it.`;
+      el("updateBanner").classList.add("show");
+    } else {
+      el("updateBanner").classList.remove("show");
+    }
+  } catch (_) {
+    // offline or blocked — stay quiet, no button
+  }
+}
+
+el("applyUpdate").onclick = () => {
+  if (!remoteVersion) return;
+  localStorage.setItem(APPLIED_KEY, String(remoteVersion));
+  // Only reload when the user chooses to apply
+  location.href = APP_URL + (APP_URL.includes("?") ? "&" : "?") + "v=" + remoteVersion + "&t=" + Date.now();
+};
 
 el("saveCfg").onclick = () => {
   try {
@@ -110,8 +158,6 @@ el("saveCfg").onclick = () => {
     alert("Invalid config. Paste the full Firebase web config object.");
   }
 };
-
-el("update").onclick = () => { location.href = APP_URL + (APP_URL.includes("?") ? "&" : "?") + "t=" + Date.now(); };
 
 el("btnSignIn").onclick = async () => {
   el("authStatus").textContent = "Signing in…";
@@ -283,6 +329,7 @@ if (!cfg) {
     } else {
       show("app");
       listenCards(u.uid);
+      checkForUpdate();
     }
   });
 }
