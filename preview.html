@@ -66,6 +66,100 @@ body:before{opacity:.16;background-image:linear-gradient(135deg,transparent 48%,
 @media(max-width:1050px){.shell{padding:18px}.cardvisual{height:155px}}
 @media(max-width:700px){.shell{padding:10px}.hero{padding:23px 20px;min-height:0}.hero h1{font-size:29px}.layout{gap:12px}.sidebar{border-radius:14px}.panel{padding:13px;border-radius:15px}.cardvisual{height:122px}.topright .sub{display:none}}
 @media(max-width:430px){.cardvisual{height:104px}.cardvisual .symbol{font-size:40px}.cardstats{gap:7px}.statvalue{font-size:13px}}
+
+/* Slabfy-inspired dark dealer workspace: rebuilt to match the approved reference */
+:root{--blue:#377dff;--blue2:#5c9aff;--navy:#080d17;--ink:#edf3ff;--muted:#8d9bb0;--line:#263247;--paper:#111a29;--bg:#080d17;--green:#20c887;--gold:#e7bd62}
+html,body{background:#080d17!important;color:#eaf0fa!important}
+body{font:13px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 70% -20%,#152b4b 0,transparent 42%),#080d17!important}
+body:before{opacity:.06;background-image:linear-gradient(135deg,transparent 48%,#8fbaff 49%,transparent 50%);background-size:190px 190px}
+.shell{max-width:1800px;padding:18px 22px}
+.top{height:54px;margin-bottom:16px;padding:0 4px}
+.crest{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,#173c78,#397fff);box-shadow:0 5px 18px #1c64dc55;font-size:18px}
+.brand strong{font-size:13px;letter-spacing:.11em;color:#f4f7fc}.brand small{color:#8494aa;font-size:8px}
+.topright .sub{color:#7d8ca2;font-size:9px;letter-spacing:.13em}
+.avatar{background:#17263d;color:#a8c9ff;border:1px solid #2d4261}
+.hero{display:none}
+.layout{grid-template-columns:190px minmax(0,1fr) 300px;gap:13px;margin-top:0;align-items:start}
+.sidebar,.panel,.metric,.vault-insights{background:#101927!important;border:1px solid #202d40!important;border-radius:12px!important;box-shadow:0 10px 35px #0003!important;color:#eaf0fa}
+.sidebar{padding:10px;position:sticky;top:12px}
+.navlabel{color:#64748b;font-size:8px;letter-spacing:.18em}
+.nav{color:#a3b1c4;font-size:11px;padding:10px;border-radius:8px}
+.nav .ico{font-size:14px;color:#8095b4}
+.nav.active{background:#1a3154;color:#dceaff;box-shadow:inset 2px 0 #4c91ff}
+.nav:not(.active):hover{background:#172338;color:#fff}
+.side-note{border-color:#263247;color:#74839a;font-size:9px}
+main{min-width:0}
+.heading{margin:2px 0 13px}
+.heading h2{font-size:21px;color:#f2f6fd;letter-spacing:-.035em}
+.sub{color:#8594aa;font-size:10px}
+.btn{background:#141f30;color:#c5d2e4;border-color:#2b3a50;border-radius:8px;font-size:10px;padding:9px 12px}
+.btn:hover{background:#1b2a40;border-color:#4a6a96;box-shadow:none}
+.btn.primary{background:#397cf0;color:#fff;border-color:#397cf0;box-shadow:0 4px 14px #2469d744}
+.panel{padding:14px;margin-bottom:12px}
+.panel h3{font-size:12px;color:#e7eef9}
+.metrics{gap:9px;margin-bottom:12px}
+.metric{padding:13px;border-radius:10px;min-height:92px}
+.metric:after{display:none}
+.metric small{font-size:8px;color:#8190a6;letter-spacing:.15em}
+.metric b{font-size:22px;color:#f3f7ff;margin:7px 0 2px}
+.metric em{font-size:9px;color:#75869e}
+.metric .positive{color:#2bd394}
+.filters{margin-bottom:11px}
+.field{background:#0c1421;color:#e5edf8;border-color:#29384d;border-radius:8px;font-size:11px}
+.field::placeholder{color:#65758c}
+.field:focus{border-color:#4c91ff;box-shadow:0 0 0 3px #397cf022}
+.cards{display:grid;grid-template-columns:1fr;gap:7px}
+.card{display:grid;grid-template-columns:64px minmax(120px,1.3fr) minmax(240px,2fr) auto;align-items:center;gap:12px;background:#0d1624;border:1px solid #263449;border-radius:9px;box-shadow:none;min-height:92px;padding:8px 10px}
+.card:hover{transform:none;background:#111e30;border-color:#3a5375;box-shadow:0 7px 18px #0004}
+.cardvisual{height:72px;width:54px;padding:4px;border-radius:5px;background:linear-gradient(145deg,#315e9b,#111d34 75%);grid-column:1;grid-row:1}
+.cardvisual:before{inset:3px;border-radius:3px;border-color:#ffffff65}
+.cardvisual:after{display:none}
+.cardvisual .symbol{font-size:27px}
+.cardvisual img{border-radius:2px}
+.category{left:5px;top:5px;font-size:6px;padding:3px 4px}
+.cardbody{display:contents}
+.cardname{grid-column:2;grid-row:1;font-size:12px;color:#eef4ff;align-self:end;white-space:normal}
+.cardmeta{grid-column:2;grid-row:1;align-self:center;padding-top:23px;font-size:9px;color:#8494aa}
+.cardstats{grid-column:3;grid-row:1;display:grid;grid-template-columns:repeat(4,minmax(55px,1fr));gap:9px;margin:0}
+.statlabel{font-size:7px;color:#7d8ca1;letter-spacing:.12em}
+.statvalue{font-size:12px;color:#dce7f6}
+.statvalue.market{color:#77adff}
+.cardfoot{grid-column:4;grid-row:1;border:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.condition{background:#172a43;border:1px solid #29476e;color:#9fc5ff;font-size:8px}
+.cardactions{gap:4px}
+.mini{padding:5px 7px;font-size:8px}
+.tablewrap{overflow:auto}
+table{min-width:580px}
+th{color:#7789a2;border-color:#29374b;font-size:8px;padding:9px}
+td{color:#c4d0e0;border-color:#202d40;font-size:10px;padding:10px}
+td b{color:#e8f0fc}
+.pill{background:#1a2e4a;color:#9fc5ff}
+.pill.green{background:#10392e;color:#4cdaa6}
+.pill.amber{background:#3a2e18;color:#e8c36d}
+.orderitem{border-color:#263449}
+.orderitem strong{color:#e6edf8}
+.empty{background:#0c1522;border-color:#2b3a50;color:#8393aa}
+.notice{background:#172337;color:#9aabc2}
+.dialog{background:#111a29;color:#eef4ff;border:1px solid #2b3a50}
+.dialog h3{color:#f4f7fc}
+.form label{color:#9aabc1}
+.toast{background:#173c70}
+.vault-insights{position:sticky;top:12px;padding:15px;border-radius:12px;min-width:0}
+.insight-title{font-size:11px;font-weight:800;color:#eaf1fb;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#28d89a;display:inline-block;box-shadow:0 0 10px #28d89a}
+.insight-kicker{font-size:8px;color:#8494aa;letter-spacing:.15em;text-transform:uppercase}
+.insight-value{font-size:27px;font-weight:850;color:#f4f7fc;letter-spacing:-.04em;margin:5px 0}
+.insight-change{font-size:9px;color:#2bd394}
+.chartbox{height:100px;margin:14px 0 12px;border-bottom:1px solid #27364a;position:relative}
+.chartbox svg{width:100%;height:100%;overflow:visible}
+.insight-rule{height:1px;background:#263449;margin:14px 0}
+.insight-row{display:flex;justify-content:space-between;gap:8px;margin:9px 0;font-size:9px;color:#8797ad}
+.insight-row b{color:#dbe6f5;font-size:10px}
+.insight-note{font-size:9px;line-height:1.55;color:#8b9bb1;background:#172337;padding:10px;border-radius:8px}
+@media(max-width:1250px){.layout{grid-template-columns:175px minmax(0,1fr)}.vault-insights{grid-column:2;position:static;display:grid;grid-template-columns:1fr 1fr;gap:12px}.vault-insights .insight-rule{display:none}}
+@media(max-width:850px){.shell{padding:10px}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:3px}.vault-insights{grid-column:1;display:block}.cards .card{grid-template-columns:52px minmax(90px,1fr);gap:8px}.cardvisual{grid-column:1;grid-row:1/3}.cardname{grid-column:2;grid-row:1;align-self:end}.cardmeta{grid-column:2;grid-row:2;align-self:start;padding:0}.cardstats{grid-column:1/-1;grid-row:3;grid-template-columns:repeat(4,1fr);padding:7px 0}.cardfoot{grid-column:1/-1;grid-row:4;flex-direction:row;align-items:center}.card{grid-template-columns:52px 1fr}.topright .sub{display:none}}
+@media(max-width:430px){.metrics{grid-template-columns:repeat(2,1fr)}.metric{padding:10px}.metric b{font-size:19px}.cardstats{gap:5px}.statvalue{font-size:11px}}
+
 </style></head><body><div class="shell">
 <header class="top"><div class="brand"><div class="crest">♜</div><div><strong>BLUEGRASS CARD VAULT</strong><small>COLLECT • VALUE • SELL</small></div></div><div class="topright"><span class="sub">PRIVATE INVENTORY WORKSPACE</span><div class="avatar">BG</div></div></header>
 <section class="hero"><div class="hero-content"><div class="eyebrow">THE COLLECTOR'S COMMAND CENTER</div><h1>Your cards. Your numbers. Your business.</h1><p>One vault for sports cards, Pokémon, Yu-Gi-Oh!, Magic, One Piece, Dragon Ball and everything you collect.</p><div class="hero-tags"><span class="tag">⚾ Baseball</span><span class="tag">🏈 Football</span><span class="tag">🏀 Basketball</span><span class="tag">⚡ Pokémon</span><span class="tag">🃏 TCG & more</span></div></div></section>
@@ -76,7 +170,20 @@ body:before{opacity:.16;background-image:linear-gradient(135deg,transparent 48%,
 <section class="view" id="price"><div class="heading"><div><h2>Price Research</h2><div class="sub">Compare market estimates with what you paid before deciding to sell.</div></div><button class="btn primary" onclick="go('inventory')">Open my vault</button></div><div class="panel"><h3>Market value is not an asking price</h3><p class="sub">This preview stores market estimates you enter. A live sold-comps connection and automatic photo identification are not connected yet, so the app will not pretend an unverified estimate is a confirmed market price.</p><div class="notice">For each card, record the market estimate, date checked, and source or sold-comps notes. Use completed sales—not active asking prices—to support the estimate.</div></div><div class="panel"><h3>Cards with the biggest market-to-cost spread</h3><div id="opportunities"></div></div></section>
 <section class="view" id="sales"><div class="heading"><div><h2>Sales & Profit</h2><div class="sub">Know exactly what each sold card earned after fees and cost.</div></div><button class="btn primary" onclick="openForm('sale')">＋ Record a sale</button></div><div class="metrics"><div class="metric"><small>Gross sales</small><b id="grossSales">$0</b></div><div class="metric"><small>Marketplace fees</small><b id="saleFees">$0</b></div><div class="metric"><small>Cost of cards sold</small><b id="soldCost">$0</b></div><div class="metric"><small>Net profit</small><b class="positive" id="netProfit">$0</b></div></div><div class="panel"><h3>Sales ledger</h3><div class="tablewrap" id="salesTable"></div></div></section>
 <section class="view" id="orders"><div class="heading"><div><h2>Order Fulfillment</h2><div class="sub">Track every Whatnot order from sold to delivered.</div></div><button class="btn primary" onclick="openForm('order')">＋ Add order</button></div><div class="panel"><h3>Shipping checklist</h3><div id="orderList"></div><div class="notice">Use Whatnot for the buyer's address and prepaid label. This vault tracks the order ID, items, and fulfillment status—no customer address needed.</div></div></section>
-</main></div></div>
+</main>
+<aside class="vault-insights">
+ <div class="insight-title"><span>VAULT INTELLIGENCE</span><span><i class="live-dot"></i> LOCAL</span></div>
+ <div><div class="insight-kicker">Current collection value</div><div class="insight-value" id="insightMarket">$0</div><div class="insight-change">Your active inventory</div>
+ <div class="chartbox"><svg viewBox="0 0 280 100" preserveAspectRatio="none" aria-label="Decorative portfolio trend"><defs><linearGradient id="vaultFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#397cf0" stop-opacity=".32"/><stop offset="1" stop-color="#397cf0" stop-opacity="0"/></linearGradient></defs><path d="M0 78 C24 72 29 82 52 63 S88 66 108 52 S146 62 165 42 S202 52 220 30 S256 35 280 12 L280 100 L0 100Z" fill="url(#vaultFill)"/><path d="M0 78 C24 72 29 82 52 63 S88 66 108 52 S146 62 165 42 S202 52 220 30 S256 35 280 12" fill="none" stroke="#4d94ff" stroke-width="2"/></svg></div></div>
+ <div class="insight-rule"></div>
+ <div class="insight-row"><span>Cards in vault</span><b id="insightCount">0</b></div>
+ <div class="insight-row"><span>Total acquisition cost</span><b id="insightCost">$0</b></div>
+ <div class="insight-row"><span>Realized profit</span><b id="insightProfit">$0</b></div>
+ <div class="insight-row"><span>Orders needing action</span><b id="insightOrders">0</b></div>
+ <div class="insight-rule"></div>
+ <div class="insight-title">DEALER NOTE</div>
+ <div class="insight-note">Profit is only recorded after a card sells. Market values are estimates you enter until a verified sold-comps source is connected.</div>
+</aside></div></div>
 <div class="modal" id="modal"><div class="dialog"><h3 id="modalTitle">Add a card</h3><div class="sub">Enter the details you know. You can update them later.</div><form id="recordForm" class="form"></form><div class="end"><button class="btn" type="button" onclick="closeForm()">Cancel</button><button class="btn primary" form="recordForm">Save record</button></div></div></div><div class="toast" id="toast"></div>
 <script>
 const demo={cards:[
@@ -91,10 +198,10 @@ function persist(){localStorage.setItem('bgcvault',JSON.stringify(db));render();
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
 function go(v){document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id===v));render()}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
-function cardMarkup(c){let profit=null;return '<article class="card"><div class="cardvisual"><span class="category">'+esc(c.category)+'</span>'+(c.photo?'<img src="'+c.photo+'" alt="'+esc(c.name)+'">':'<span class="symbol">'+(symbols[c.category]||'✧')+'</span>')+'</div><div class="cardbody"><div class="cardname">'+esc(c.name)+'</div><div class="cardmeta">'+esc(c.year)+' · '+esc(c.set)+' · #'+esc(c.number)+'</div><div class="cardstats"><div><div class="statlabel">Bought for</div><div class="statvalue">'+money(c.buy)+'</div></div><div><div class="statlabel">Market</div><div class="statvalue market">'+money(c.market)+'</div></div><div><div class="statlabel">Profit</div><div class="statvalue">—+'</div></div><div><div class="statlabel">Sales score</div><div class="statvalue">'+(c.score||'—')+'/100</div></div></div></div><div class="cardfoot"><span class="condition">'+esc(c.condition)+'</span><div class="cardactions"><button class="btn mini" onclick="editCard(\''+c.id+'\')">Edit</button><button class="btn mini" onclick="sellCard(\''+c.id+'\')">Sell</button></div></div></article>'}
+function cardMarkup(c){return '<article class="card"><div class="cardvisual"><span class="category">'+esc(c.category)+'</span>'+(c.photo?'<img src="'+c.photo+'" alt="'+esc(c.name)+'">':'<span class="symbol">'+(symbols[c.category]||'✧')+'</span>')+'</div><div class="cardbody"><div class="cardname">'+esc(c.name)+'</div><div class="cardmeta">'+esc(c.year)+' · '+esc(c.set)+' · #'+esc(c.number)+'</div><div class="cardstats"><div><div class="statlabel">Bought for</div><div class="statvalue">'+money(c.buy)+'</div></div><div><div class="statlabel">Market</div><div class="statvalue market">'+money(c.market)+'</div></div><div><div class="statlabel">Profit</div><div class="statvalue">—+'</div></div><div><div class="statlabel">Sales score</div><div class="statvalue">'+(c.score||'—')+'/100</div></div></div></div><div class="cardfoot"><span class="condition">'+esc(c.condition)+'</span><div class="cardactions"><button class="btn mini" onclick="editCard(\''+c.id+'\')">Edit</button><button class="btn mini" onclick="sellCard(\''+c.id+'\')">Sell</button></div></div></article>'}
 function table(headers,rows){return '<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'">No records yet.</td></tr>')+'</tbody></table>'}
 function render(){let market=db.cards.reduce((a,c)=>a+(+c.market||0),0),cost=db.cards.reduce((a,c)=>a+(+c.buy||0),0),gross=db.sales.reduce((a,s)=>a+(+s.price||0),0),fees=db.sales.reduce((a,s)=>a+(+s.fee||0),0),cogs=db.sales.reduce((a,s)=>a+(+s.cost||0),0),profit=gross-fees-cogs;
-$('metricMarket').textContent=money(market);$('metricCost').textContent=money(cost);$('metricProfit').textContent=money(profit);$('metricOrders').textContent=db.orders.filter(o=>o.status!=='Delivered').length;
+$('metricMarket').textContent=money(market);$('metricCost').textContent=money(cost);$('metricProfit').textContent=money(profit);$('metricOrders').textContent=db.orders.filter(o=>o.status!=='Delivered').length;$('insightMarket').textContent=money(market);$('insightCount').textContent=db.cards.length;$('insightCost').textContent=money(cost);$('insightProfit').textContent=money(profit);$('insightOrders').textContent=db.orders.filter(o=>o.status!=='Delivered').length;
 $('recentCards').innerHTML=db.cards.slice(-3).reverse().map(cardMarkup).join('')||'<div class="empty">Your vault is ready for its first card.</div>';
 let open=db.orders.filter(o=>o.status!=='Delivered');$('attentionCount').textContent=open.length+' open';$('attention').innerHTML=open.length?open.map(o=>'<div class="orderitem"><div><strong>'+esc(o.id)+' · '+esc(o.item)+'</strong><span class="sub">'+esc(o.status)+' · '+esc(o.date)+'</span></div><span class="pill amber">Follow up</span></div>').join(''):'<div class="empty">Nothing waiting. Your orders are up to date.</div>';
 let q=($('search')?.value||'').toLowerCase(),cat=$('category')?.value||'';let filtered=db.cards.filter(c=>(!q||[c.name,c.set,c.year,c.number,c.category].join(' ').toLowerCase().includes(q))&&(!cat||c.category===cat));$('allCards').innerHTML=filtered.map(cardMarkup).join('')||'<div class="empty">No matching cards. Add one to your vault.</div>';
